@@ -52,7 +52,7 @@ def itunes(name):
     for attempt in range(4):
         try:
             st, body = get(url, 20)
-            if st == 403 or not body.startswith("{"):
+            if st == 403 or not body.lstrip().startswith("{"):
                 time.sleep(6 * (attempt + 1))
                 continue
             data = json.loads(body)
